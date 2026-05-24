@@ -1,119 +1,349 @@
-:root {
-    --bg: #111110;
-    --surface: #1e1e1c;
-    --text: #e6e3db;
-    --text-muted: #9d988b;
-    --accent: #d97a5c;
-    --accent-hover: #c1684b;
-    --olive: #7b8a6e;
-    --border: #3a3832;
-    --card-bg: #1c1c1a;
-    --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-    --shadow-hover: 0 6px 16px rgba(0,0,0,0.6), 0 3px 6px rgba(0,0,0,0.4);
-    --radius: 6px;
-    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-    --font-serif: 'Instrument Serif', 'Georgia', 'Times New Roman', serif;
-    --max-width: 1100px;
-    --transition: 180ms ease;
+// datos basicos
+const infoDueno = {
+    nombre: 'Jose Fernando Ramos Chilito',
+    bio: 'Estudiante de Ingeniería Electronica. Apasionado por el diseño y la experimentacion de componentes electronicos.',
+    email: 'u20231212085@usco.edu.co',
+    github: 'https://github.com/Covenix',
+    foto: 'XXXXX'
 }
 
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+// Proyectos
+const proyectos = [
+    {
+        id: 1,
+        titulo: 'Medidor de Humedad — Cacao y Café',
+        categoria: 'electronica',
+        descripcion: 'Sensor capacitivo con oscilador de Wien (100 kHz) y amplificador de transimpedancia LM358 para medir humedad en granos. Validado en el Laboratorio de Sensorial de la USCO.',
+        descripcionLarga: `
+            <p>Prototipo electrónico analógico para medir humedad en granos de <strong>cacao y café</strong>, desarrollado como respuesta directa a la necesidad identificada en el Laboratorio de Sensorial durante las entrevistas hechas perviamente. Diseñado bajo la metodología <strong>Lean Startup (MVP iterativo)</strong>.</p>
+
+            <h4>Principio de operación</h4>
+            <p>La constante dieléctrica del agua (εr ≈ 80) es mucho mayor que la del grano seco (εr ≈ 2–4). Al colocar el grano entre las placas de un condensador, la capacitancia varía con la humedad. La corriente del sensor (I = ω·Cs·Vin) es convertida a voltaje por el TIA: a mayor humedad → mayor capacitancia → mayor corriente → mayor Vout.</p>
+
+            <h4>Arquitectura del sistema</h4>
+            <ul>
+                <li><strong>Oscilador de Wien (LM358):</strong> Genera señal sinusoidal a ~100 kHz estable. Condición de Barkhausen: RF = 2·R1, f₀ = 1/(2πRC). Se eligió LM358 por su disponibilidad y bajo costo, suficiente para esta aplicación.</li>
+                <li><strong>Amplificador de Transimpedancia (TIA, LM358):</strong> Rf = 1 MΩ, ganancia base = 1 MΩ. Etapa multiplicadora R1=90 kΩ / R2=10 kΩ → ganancia total = 10 MΩ. Capacitor de compensación Cf = 1 nF para estabilidad.</li>
+            </ul>
+
+            <h4>Decisión arquitectónica clave</h4>
+            <p>Se evaluó inicialmente el uso del <strong>contador CD4017</strong> como sistema de temporización. Fue descartado porque sus salidas tienen la misma duración (acoplada globalmente a la frecuencia del reloj), lo que impide controlar de forma independiente la duración de cada fase. Se optó por <strong>temporizadores NE555 en cascada</strong>, donde cada monoestable tiene su propia red RC y por tanto duración completamente independiente.</p>
+
+            <h4>Iteraciones y errores encontrados</h4>
+            <ul>
+                <li><strong>Iteración 1 — Sin Cf:</strong> Oscilaciones parásitas por capacitancia del cable del sensor. Solución: Cf = 1 nF en paralelo con Rf.</li>
+                <li><strong>Iteración 2 — Wien no arrancaba:</strong> RF/R1 < 2 por tolerancia del resistor (19 kΩ real vs. 20 kΩ nominal). Solución: subir RF a 22 kΩ.</li>
+                <li><strong>Iteración 3 — Nivel DC en salida:</strong> Offset de entrada del LM358 amplificado. Solución: ajuste del potenciómetro de ganancia.</li>
+            </ul>
+
+            <h4>Resultados experimentales</h4>
+            <ul>
+                <li>Cs = 10 µF (alta humedad): Vout = 656 mV, f = 100 kHz, sin DC</li>
+                <li>Cs = 10 pF (baja humedad): Vout = 389 mV, f = 99 kHz, DC = 158 mV</li>
+                <li>Error teórico vs. medido: &lt; 0.5% en todos los parámetros</li>
+            </ul>
+
+            <h4>Herramientas utilizadas</h4>
+            <ul>
+                <li>Simulación: <strong>Multisim</strong> y <strong>LTspice</strong></li>
+                <li>Op-amp: LM358</li>
+                <li>Alimentación: ±9 V</li>
+                <li>Medición: Osciloscopio RIGOL MSO1104Z, generador de funciones</li>
+            </ul>
+        `,
+        fecha: 'Semestre 2026-I',
+        tecnologias: ['LM358', 'NE555', 'Multisim', 'LTspice', 'Oscilador Wien', 'TIA'],
+        enlace: '',
+        etiqueta: 'Proyecto 2 — Medidor de Humedad',
+        imagen: 'imagenes/Humedad.jpg'
+    },
+    {
+        id: 2,
+        titulo: 'Diseño de PCB — EasyEDA & JLCPCB',
+        categoria: 'electronica',
+        descripcion: 'Flujo completo de diseño y fabricación de PCB: esquemático en EasyEDA, selección de componentes LCSC, ruteo con plano de cobre GND y pedido con ensamblaje automático SMT en JLCPCB.',
+        descripcionLarga: `
+            <p>Guía técnica completa para trasladar los diseños analógicos del protoboard a una <strong>PCB profesional</strong>, usando EasyEDA como plataforma EDA y JLCPCB como servicio de fabricación y ensamblaje automático.</p>
+
+            <h4>Flujo de trabajo — 8 pasos</h4>
+
+            <h5>Paso 1 — Proyecto nuevo</h5>
+            <img src="imagenes/easyeda/paso1.jpg" alt="Crear proyecto en EasyEDA" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Crear contenedor en EasyEDA. Editar el Title Block (nombre, autor, revisión) — se transfiere al Gerber y queda impreso en la placa.</p>
+
+            <h5>Paso 2 — Esquemático</h5>
+            <img src="imagenes/easyeda/paso2.jpg" alt="Diseño del esquemático" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Usar Commonly Library para símbolos genéricos. Herramientas Wire (W) y Net Port (N) para conexiones físicas y lógicas. Organizar por etapas con Net Ports de mismo nombre para VCC/GND.</p>
+
+            <h5>Paso 3 — Componentes reales</h5>
+            <p>Sustituir genéricos por partes de LCSC. Buscar en jlcpcb.com/parts. Priorizar <em>Basic Parts</em> (sin costo extra) sobre Extended Parts (+$3 USD/referencia).</p>
+
+            <h5>Paso 4 — Verificación de Nets</h5>
+            <img src="imagenes/easyeda/paso4.jpg" alt="Verificación de redes" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Design Manager → Nets. Detectar nodos flotantes antes del layout. Un nodo flotante en el esquemático = circuito abierto o corto en la placa fabricada.</p>
+
+            <h5>Paso 5 — Layout físico</h5>
+            <img src="imagenes/easyeda/paso5.jpg" alt="Layout de la PCB" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>ICs al centro, conectores en bordes (clearance ≥ 0.4 mm). Decoupling caps (100 nF) a menos de 5 mm de los pines de alimentación. Ancho de pista calculado por corriente.</p>
+
+            <h5>Paso 6 — Plano de cobre GND</h5>
+            <img src="imagenes/easyeda/paso6.jpg" alt="Plano de cobre a tierra" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Copper Pour en capas Top y Bottom. Reduce impedancia de retorno, mejora disipación térmica, blindaje EMI y estabilidad estructural.</p>
+
+            <h5>Paso 7 — Vista 3D y DRC</h5>
+            <img src="imagenes/easyeda/paso7.jpg" alt="Vista 3D y verificación DRC" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Verificar sobreposición de componentes y clearances. El DRC detectó 3 violaciones en la pista Rf=1MΩ — corregidas antes de exportar.</p>
+
+            <h5>Paso 8 — Fabricación</h5>
+            <img src="imagenes/easyeda/paso8.jpg" alt="Exportación Gerber y pedido" style="max-width:100%; margin:10px 0; border-radius:8px;">
+            <p>Exportar Gerber ZIP + BOM (.csv) + Pick and Place (.csv). Subir a JLCPCB, activar PCB Assembly, confirmar previsualización 3D.</p>
+
+            <h4>Herramientas utilizadas</h4>
+            <ul>
+                <li><strong>EasyEDA</strong> (versión web y escritorio)</li>
+                <li><strong>LCSC</strong> (catálogo de componentes integrado)</li>
+                <li><strong>JLCPCB</strong> (fabricación + ensamblaje SMT)</li>
+            </ul>
+
+            <h4>Lecciones aprendidas</h4>
+            <ul>
+                <li>Siempre verificar LCSC Part # antes de confirmar footprint — un error obliga a re-fabricar.</li>
+                <li>Ejecutar DRC antes de exportar: detectar violaciones de clearance en el software cuesta segundos; en la placa fabricada, semanas.</li>
+                <li>Agregar test pads en nodos críticos para medición con osciloscopio sin soldaduras adicionales.</li>
+            </ul>
+        `,
+        fecha: 'Semanas 13–14, Semestre 2026-I',
+        tecnologias: ['EasyEDA', 'JLCPCB', 'LCSC', 'Gerber', 'PCB Design'],
+        enlace: '',
+        etiqueta: 'Proyecto 3 — Diseño PCB',
+        imagen: 'imagenes/pcb.jpg'
+    },
+    {
+        id: 3,
+        titulo: 'Sintetizador Analógico de ECG',
+        categoria: 'electronica',
+        descripcion: 'Síntesis analógica completa de señal ECG (P-QRS-T) con NE555 y LM358. Simula taquicardia, bradicardia y onda T invertida mediante control paramétrico independiente por módulo.',
+        descripcionLarga: `
+            <p>Sistema analógico modular para sintetizar una señal de electrocardiograma (ECG) con morfología <strong>P-QRS-T completa</strong>, sin microprocesadores ni conversores D/A. Diseñado sobre el modelo matemático de suma de gaussianas para control paramétrico independiente de cada onda.</p>
+
+            <h4>Anomalías cardíacas simuladas</h4>
+            <ul>
+                <li><strong>Bradicardia (&lt;60 bpm):</strong> Aumentar R2 del NE555 astable → mayor período → morfología inalterada.</li>
+                <li><strong>Taquicardia (&gt;100 bpm):</strong> Reducir R2 del NE555 astable → menor período → morfología inalterada.</li>
+                <li><strong>Onda T invertida:</strong> Activar amplificador inversor (jumper) en módulo T → a_T cambia de +0.40 a −0.40 → ritmo inalterado.</li>
+            </ul>
+
+            <h4>Arquitectura modular — 7 bloques</h4>
+            <ul>
+                <li><strong>Módulo 1 — Generador de Ritmo:</strong> NE555 astable. T = 0.693·(R1+2·R2)·C. Potenciómetro R2 = 100 kΩ para ajustar BPM.</li>
+                <li><strong>Módulo 2 — Temporización:</strong> NE555 monoestables en cascada (NO se usó CD4017 — ver abajo). Ventanas P→QRS→T con duraciones independientes por RC individual.</li>
+                <li><strong>Módulos 3a/3b — Generadores P y T:</strong> NE555 monoestable + Filtro Sallen-Key 2° orden + Amplificador variable.</li>
+                <li><strong>Módulo 4 — Generador QRS:</strong> Tres subgeneradores (Q, R, S) con el mismo esquema de 3 etapas. Q y S con amplificador inversor para polaridad negativa.</li>
+                <li><strong>Módulo 5 — Sumador QRS:</strong> LM358 sumador. V_QRS = V_Q + V_R + V_S.</li>
+                <li><strong>Módulo 6 — Sumador ECG Final:</strong> LM358 sumador. V_ECG = V_P + V_QRS + V_T.</li>
+                <li><strong>Módulo 7 — Salida:</strong> Buffer (seguidor de tensión) para conexión directa al osciloscopio.</li>
+            </ul>
+
+            <h4>Por qué NE555 en cascada y no CD4017</h4>
+            <p>El CD4017 genera salidas de <em>igual duración</em> (acopladas a la frecuencia global del reloj), lo que impide ajustar P, QRS y T de forma independiente. Los <strong>monoestables NE555 en cascada</strong> tienen cada uno su propia red RC (T = 1.1·R·C), permitiendo modificar la duración de cualquier onda sin afectar las demás — requisito fundamental para la síntesis paramétrica.</p>
+
+            <h4>Parámetros de diseño</h4>
+            <ul>
+                <li>P: 0.2–0.4 V, 80–120 ms, positiva</li>
+                <li>Q: −0.5 V, 60 ms, negativa</li>
+                <li>R: +2.0 V, 120 ms, positiva</li>
+                <li>S: −0.7 V, 90 ms, negativa</li>
+                <li>T: 0.3–0.6 V, 120–200 ms, positiva / negativa (jumper)</li>
+            </ul>
+
+            <h4>Errores encontrados (requirió múltiples iteraciones)</h4>
+            <ul>
+                <li>Q, R y S se disparaban simultáneamente — corregido conectando monoestables en cascada con flanco de bajada del anterior.</li>
+                <li>Amplitud de R insuficiente (+1.2 V en lugar de +2 V) con ±5 V. Corregido aumentando alimentación a ±9 V.</li>
+                <li>Forma de campana irregular — ajuste de C_filtro de 0.1 µF a 0.22 µF para reducir fc del Sallen-Key.</li>
+                <li>Onda T no invertía — faltaba resistencia de referencia a tierra en pin no inversor del inversor. Corregido con R = 10 kΩ a GND.</li>
+            </ul>
+
+            <h4>Herramientas utilizadas</h4>
+            <ul>
+                <li>Simulación: <strong>Multisim</strong> y <strong>LTspice</strong></li>
+                <li>Componentes: NE555 (×5), LM358, potenciómetros, filtros RC activos</li>
+                <li>Medición: Osciloscopio RIGOL MSO1104Z</li>
+                <li>Alimentación: ±9 V (módulo QRS), ±5 V (lógica 555)</li>
+            </ul>
+        `,
+        fecha: 'Semanas 15–18, Semestre 2026-I',
+        tecnologias: ['NE555', 'LM358', 'Multisim', 'LTspice', 'ECG Synthesis', 'Op-Amp'],
+        enlace: '',
+        etiqueta: 'Proyecto 4 — Sintetizador ECG',
+        imagen: 'imagenes/ECG.jpg'   // Corregido
+    }
+];
+
+// app
+const app = document.getElementById('app');
+let filtroActivo = 'todos';
+
+function renderizarHome() {
+    const filtrados = filtroActivo === 'todos'
+        ? proyectos
+        : proyectos.filter(p => p.categoria === filtroActivo);
+
+    const gridHTML = filtrados.length === 0
+        ? `<div class="empty-state"><span>📭</span>No hay proyectos en esta categoría.</div>`
+        : filtrados.map(proyecto => {
+            const imagenHTML = proyecto.imagen
+                ? `<img class="card-image" src="${proyecto.imagen}" alt="${proyecto.titulo}" loading="lazy">`
+                : '';
+            return `
+                <article class="project-card" data-id="${proyecto.id}">
+                    ${imagenHTML}
+                    <div class="card-content">
+                        <span class="card-category">${proyecto.etiqueta}</span>
+                        <h3 class="card-title">${proyecto.titulo}</h3>
+                        <p class="card-description">${proyecto.descripcion}</p>
+                        <div class="card-footer">
+                            <span class="card-date">${proyecto.fecha}</span>
+                            <span class="card-tech-tag">${proyecto.tecnologias[0]}</span>
+                        </div>
+                    </div>
+                </article>`;
+        }).join('');
+
+    const html = `
+        <header class="header">
+            <div class="header-top">
+                <span class="badge">2026-1</span><span class="dot-separator">·</span><span class="badge-uni">UNIVERSIDAD SURCOLOMBIANA</span>
+            </div>
+            <h1 class="title">Portafolio de Proyectos</h1>
+            <p class="subtitle">Compendio de trabajos realizados en Electrónica Analógica 3 durante el semestre académico.</p>
+            <div class="header-line"></div>
+        </header>
+        <nav class="filters">
+            <button class="filter-btn ${filtroActivo === 'todos' ? 'active' : ''}" data-filter="todos">Todos</button>
+            <button class="filter-btn ${filtroActivo === 'electronica' ? 'active' : ''}" data-filter="electronica">Electrónica</button>
+        </nav>
+        <section class="projects-grid">${gridHTML}</section>
+        ${renderizarOwner()}
+        <footer class="footer"><div class="header-line"></div><p>© 2026 · Electrónica Analógica 3 · Universidad Surcolombiana</p></footer>
+    `;
+
+    app.innerHTML = html;
+
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const id = parseInt(card.dataset.id, 10);
+            navegarAProyecto(id);
+        });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            filtroActivo = btn.dataset.filter;
+            renderizarHome();
+        });
+    });
 }
 
-html {
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+function renderizarProyecto(id) {
+    const proyecto = proyectos.find(p => p.id === id);
+    if (!proyecto) {
+        app.innerHTML = `<p>Proyecto no encontrado. <a href="#" class="back-link">Volver al inicio</a></p>`;
+        const backLink = document.querySelector('.back-link');
+        if (backLink) backLink.addEventListener('click', (e) => { e.preventDefault(); navegarAHome(); });
+        return;
+    }
+
+    const imagenHTML = proyecto.imagen
+        ? `<img class="detail-image" src="${proyecto.imagen}" alt="${proyecto.titulo}">`
+        : '';
+
+    const linkHTML = proyecto.enlace
+        ? `<a href="${proyecto.enlace}" target="_blank" rel="noopener">Ver en GitHub →</a>`
+        : '';
+
+    const html = `
+        <header class="header">
+            <a href="#" class="back-link">← Volver al portafolio</a>
+            <div class="header-line"></div>
+        </header>
+        <article class="project-detail">
+            ${imagenHTML}
+            <span class="detail-badge">${proyecto.etiqueta}</span>
+            <h1 class="detail-title">${proyecto.titulo}</h1>
+            <p class="detail-date">${proyecto.fecha}</p>
+            <div class="detail-description">${proyecto.descripcionLarga}</div>
+            <div class="detail-tech">${proyecto.tecnologias.map(t => `<span>${t}</span>`).join('')}</div>
+            ${linkHTML ? `<div class="detail-links">${linkHTML}</div>` : ''}
+        </article>
+        ${renderizarOwner()}
+        <footer class="footer"><div class="header-line"></div><p>© 2026 · Electrónica Analógica 3</p></footer>
+    `;
+
+    app.innerHTML = html;
+
+    const backLink = document.querySelector('.back-link');
+    if (backLink) {
+        backLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            navegarAHome();
+        });
+    }
 }
 
-body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-mono);
-    line-height: 1.6;
-    min-height: 100vh;
-    background-image:
-        radial-gradient(circle at 20% 10%, rgba(217,122,92,0.04) 0%, transparent 50%),
-        radial-gradient(circle at 80% 90%, rgba(123,138,110,0.04) 0%, transparent 50%);
-    background-attachment: fixed;
+function renderizarOwner() {
+    const fotoHTML = infoDueno.foto && infoDueno.foto !== 'XXXXX'
+        ? `<img class="owner-avatar" src="${infoDueno.foto}" alt="Foto de ${infoDueno.nombre}" loading="lazy">`
+        : '';
+    return `
+        <section class="owner-section">
+            <div class="owner-card">
+                ${fotoHTML}
+                <div class="owner-info">
+                    <h2 class="owner-name">${infoDueno.nombre}</h2>
+                    <p class="owner-bio">${infoDueno.bio}</p>
+                    <div class="owner-contact">
+                        <a href="mailto:${infoDueno.email}">✉ ${infoDueno.email}</a>
+                        <a href="${infoDueno.github}" target="_blank" rel="noopener">⌨ GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    `;
 }
 
-.container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 2rem 1.5rem 1.5rem;
+// --- Navegación con hash (SPA sin servidor) ---
+function obtenerIdProyectoDesdeHash() {
+    const hash = window.location.hash.slice(1); // quita el '#'
+    const match = hash.match(/^\/proyecto\/(\d+)$/);
+    return match ? parseInt(match[1], 10) : null;
 }
 
-/* --- Header --- */
-.header { margin-bottom: 2.5rem; }
-.header-top { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-.badge { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; background: var(--text); color: var(--bg); padding: 0.2rem 0.6rem; border-radius: 3px; }
-.badge-uni { font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
-.dot-separator { color: var(--border); font-weight: 300; }
-.title { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.1; color: var(--text); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-.subtitle { font-size: 0.85rem; color: var(--text-muted); max-width: 520px; line-height: 1.7; margin-bottom: 1.25rem; }
-.header-line { width: 100%; height: 1px; background: var(--border); opacity: 0.5; }
-
-/* --- Filtros --- */
-.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-.filter-btn { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; background: transparent; color: var(--text-muted); border: 1px solid var(--border); padding: 0.45rem 1rem; border-radius: 20px; cursor: pointer; transition: all var(--transition); white-space: nowrap; }
-.filter-btn:hover { color: var(--text); border-color: var(--text-muted); background: rgba(255,255,255,0.03); }
-.filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-/* --- Grid --- */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
-.project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: box-shadow var(--transition), transform var(--transition); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
-.project-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
-.card-image { width: 100%; height: 140px; object-fit: cover; display: block; background: var(--surface); border-bottom: 1px solid var(--border); }
-.card-content { padding: 1.2rem 1.35rem 1.35rem; display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
-.card-category { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-.card-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; color: var(--text); line-height: 1.2; letter-spacing: -0.01em; }
-.card-description { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; flex-grow: 1; }
-.card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--text-muted); padding-top: 0.4rem; border-top: 1px solid var(--border); margin-top: auto; }
-.card-date { font-weight: 500; }
-.card-tech-tag { background: var(--surface); padding: 0.15rem 0.5rem; border-radius: 3px; font-weight: 500; letter-spacing: 0.03em; }
-
-/* --- Detalle de proyecto --- */
-.project-detail { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem; }
-.back-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--accent); text-decoration: none; margin-bottom: 1.5rem; border-bottom: 1px solid transparent; transition: border-color var(--transition); }
-.back-link:hover { border-bottom-color: var(--accent); }
-.detail-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.5rem; border: 1px solid var(--border); }
-.detail-badge { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.5rem; }
-.detail-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.5rem; }
-.detail-date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-.detail-description { font-size: 0.95rem; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; }
-.detail-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-.detail-tech span { font-size: 0.75rem; font-weight: 500; background: var(--surface); padding: 0.3rem 0.8rem; border-radius: 3px; }
-.detail-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-.detail-links a { font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; transition: color var(--transition); }
-.detail-links a:hover { color: var(--accent-hover); }
-
-/* --- Sección dueño --- */
-.owner-section { margin-bottom: 2.5rem; }
-.owner-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow); }
-.owner-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: var(--surface); }
-.owner-info { flex: 1; min-width: 220px; }
-.owner-name { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; margin-bottom: 0.2rem; }
-.owner-bio { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.8rem; }
-.owner-contact { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.8rem; }
-.owner-contact a { color: var(--accent); text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color var(--transition); }
-.owner-contact a:hover { border-bottom-color: var(--accent); }
-
-/* --- Footer --- */
-.footer { text-align: center; padding-top: 1rem; }
-.footer .header-line { margin-bottom: 1rem; }
-.footer p { font-size: 0.7rem; color: var(--text-muted); }
-
-/* --- Responsive --- */
-@media (max-width: 600px) {
-    .container { padding: 1.25rem 1rem 1rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .title { font-size: 1.8rem; }
-    .project-detail { padding: 1.5rem; }
-    .detail-title { font-size: 1.6rem; }
-    .owner-card { flex-direction: column; align-items: flex-start; }
+function navegarAProyecto(id) {
+    window.location.hash = `/proyecto/${id}`;
+    renderizarProyecto(id);
 }
+
+function navegarAHome() {
+    window.location.hash = '';
+    renderizarHome();
+}
+
+window.addEventListener('hashchange', () => {
+    const id = obtenerIdProyectoDesdeHash();
+    if (id) {
+        renderizarProyecto(id);
+    } else {
+        renderizarHome();
+    }
+});
+
+// Inicialización
+(function iniciar() {
+    const id = obtenerIdProyectoDesdeHash();
+    if (id) {
+        renderizarProyecto(id);
+    } else {
+        renderizarHome();
+    }
+})();
