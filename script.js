@@ -10,20 +10,20 @@ const infoDueno = {
 // Proyectos
 const proyectos = [
         {
-        id: 2,
+        id: 1,
         titulo: 'Medidor de Humedad — Cacao y Café',
         categoria: 'electronica',
-        descripcion: 'Sensor capacitivo con oscilador de Wien (100 kHz) y amplificador de transimpedancia LM317 para medir humedad en granos. Validado en el Laboratorio de Sensorial de la USCO.',
+        descripcion: 'Sensor capacitivo con oscilador de Wien (100 kHz) y amplificador de transimpedancia LM358 para medir humedad en granos. Validado en el Laboratorio de Sensorial de la USCO.',
         descripcionLarga: `
-            <p>Prototipo electrónico analógico para medir humedad en granos de <strong>cacao y café</strong>, desarrollado como respuesta directa a la necesidad identificada en el Laboratorio de Sensorial durante el Pre-Proyecto. Diseñado bajo la metodología <strong>Lean Startup (MVP iterativo)</strong>.</p>
+            <p>Prototipo electrónico analógico para medir humedad en granos de <strong>cacao y café</strong>, desarrollado como respuesta directa a la necesidad identificada en el Laboratorio de Sensorial durante las entrevistas hechas perviamente. Diseñado bajo la metodología <strong>Lean Startup (MVP iterativo)</strong>.</p>
 
             <h4>Principio de operación</h4>
             <p>La constante dieléctrica del agua (εr ≈ 80) es mucho mayor que la del grano seco (εr ≈ 2–4). Al colocar el grano entre las placas de un condensador, la capacitancia varía con la humedad. La corriente del sensor (I = ω·Cs·Vin) es convertida a voltaje por el TIA: a mayor humedad → mayor capacitancia → mayor corriente → mayor Vout.</p>
 
             <h4>Arquitectura del sistema</h4>
             <ul>
-                <li><strong>Oscilador de Wien (LM317):</strong> Genera señal sinusoidal a ~100 kHz estable. Condición de Barkhausen: RF = 2·R1, f₀ = 1/(2πRC). Se eligió LM317 sobre LM358 por su IBIAS ≈ 65 pA vs. 250 nA del LM358 — crítico para no contaminar señales capacitivas débiles.</li>
-                <li><strong>Amplificador de Transimpedancia (TIA, LM317):</strong> Rf = 1 MΩ, ganancia base = 1 MΩ. Etapa multiplicadora R1=90 kΩ / R2=10 kΩ → ganancia total = 10 MΩ. Capacitor de compensación Cf = 1 nF para estabilidad.</li>
+                <li><strong>Oscilador de Wien (LM358):</strong> Genera señal sinusoidal a ~100 kHz estable. Condición de Barkhausen: RF = 2·R1, f₀ = 1/(2πRC). Se eligió LM358 sobre LM358 por su IBIAS ≈ 65 pA vs. 250 nA del LM358 — crítico para no contaminar señales capacitivas débiles.</li>
+                <li><strong>Amplificador de Transimpedancia (TIA, LM358):</strong> Rf = 1 MΩ, ganancia base = 1 MΩ. Etapa multiplicadora R1=90 kΩ / R2=10 kΩ → ganancia total = 10 MΩ. Capacitor de compensación Cf = 1 nF para estabilidad.</li>
             </ul>
 
             <h4>Decisión arquitectónica clave</h4>
@@ -33,7 +33,7 @@ const proyectos = [
             <ul>
                 <li><strong>Iteración 1 — Sin Cf:</strong> Oscilaciones parásitas por capacitancia del cable del sensor. Solución: Cf = 1 nF en paralelo con Rf.</li>
                 <li><strong>Iteración 2 — Wien no arrancaba:</strong> RF/R1 < 2 por tolerancia del resistor (19 kΩ real vs. 20 kΩ nominal). Solución: subir RF a 22 kΩ.</li>
-                <li><strong>Iteración 3 — Nivel DC en salida:</strong> Offset de entrada del LM317 amplificado. Solución: ajuste del potenciómetro de ganancia.</li>
+                <li><strong>Iteración 3 — Nivel DC en salida:</strong> Offset de entrada del LM358 amplificado. Solución: ajuste del potenciómetro de ganancia.</li>
             </ul>
 
             <h4>Resultados experimentales</h4>
@@ -46,19 +46,19 @@ const proyectos = [
             <h4>Herramientas utilizadas</h4>
             <ul>
                 <li>Simulación: <strong>Multisim</strong> y <strong>LTspice</strong></li>
-                <li>Op-amp: LM317 (entrada JFET)</li>
+                <li>Op-amp: LM358</li>
                 <li>Alimentación: ±9 V</li>
                 <li>Medición: Osciloscopio RIGOL MSO1104Z, generador de funciones</li>
             </ul>
         `,
-        fecha: 'Semanas 9–12, Semestre 2025-I',
-        tecnologias: ['LM317', 'NE555', 'Multisim', 'LTspice', 'Oscilador Wien', 'TIA'],
+        fecha: 'Semestre 2026-I',
+        tecnologias: ['LM358', 'NE555', 'Multisim', 'LTspice', 'Oscilador Wien', 'TIA'],
         enlace: '',
         etiqueta: 'Proyecto 2 — Medidor de Humedad',
-        imagen: 'https://picsum.photos/seed/humedad/400/200'
+        imagen: 'imagenes/Humedad.jpg'
     },
     {
-        id: 3,
+        id: 2,
         titulo: 'Diseño de PCB — EasyEDA & JLCPCB',
         categoria: 'electronica',
         descripcion: 'Flujo completo de diseño y fabricación de PCB: esquemático en EasyEDA, selección de componentes LCSC, ruteo con plano de cobre GND y pedido con ensamblaje automático SMT en JLCPCB.',
@@ -91,14 +91,14 @@ const proyectos = [
                 <li>Agregar test pads en nodos críticos para medición con osciloscopio sin soldaduras adicionales.</li>
             </ul>
         `,
-        fecha: 'Semanas 13–14, Semestre 2025-I',
+        fecha: 'Semanas 13–14, Semestre 2026-I',
         tecnologias: ['EasyEDA', 'JLCPCB', 'LCSC', 'Gerber', 'PCB Design'],
         enlace: '',
         etiqueta: 'Proyecto 3 — Diseño PCB',
-        imagen: 'https://picsum.photos/seed/pcbdesign/400/200'
+        imagen: 'imagenes/pcb.jpg'
     },
     {
-        id: 4,
+        id: 3,
         titulo: 'Sintetizador Analógico de ECG',
         categoria: 'electronica',
         descripcion: 'Síntesis analógica completa de señal ECG (P-QRS-T) con NE555 y LM358. Simula taquicardia, bradicardia y onda T invertida mediante control paramétrico independiente por módulo.',
@@ -151,11 +151,11 @@ const proyectos = [
                 <li>Alimentación: ±9 V (módulo QRS), ±5 V (lógica 555)</li>
             </ul>
         `,
-        fecha: 'Semanas 15–18, Semestre 2025-I',
+        fecha: 'Semanas 15–18, Semestre 2026-I',
         tecnologias: ['NE555', 'LM358', 'Multisim', 'LTspice', 'ECG Synthesis', 'Op-Amp'],
         enlace: '',
         etiqueta: 'Proyecto 4 — Sintetizador ECG',
-        imagen: 'https://picsum.photos/seed/ecgsynth/400/200'
+        imagen: 'imagenes/Humedad.jpg'
     }
 ];
 
@@ -193,7 +193,7 @@ function renderizarHome() {
     const html = `
         <header class="header">
             <div class="header-top">
-                <span class="badge">2025-1</span><span class="dot-separator">·</span><span class="badge-uni">UNIVERSIDAD SURCOLOMBIANA</span>
+                <span class="badge">2026-1</span><span class="dot-separator">·</span><span class="badge-uni">UNIVERSIDAD SURCOLOMBIANA</span>
             </div>
             <h1 class="title">Portafolio de Proyectos</h1>
             <p class="subtitle">Compendio de trabajos realizados en Electrónica Analógica 3 durante el semestre académico.</p>
@@ -205,7 +205,7 @@ function renderizarHome() {
         </nav>
         <section class="projects-grid">${gridHTML}</section>
         ${renderizarOwner()}
-        <footer class="footer"><div class="header-line"></div><p>© 2025 · Electrónica Analógica 3 · Universidad Surcolombiana</p></footer>
+        <footer class="footer"><div class="header-line"></div><p>© 2026 · Electrónica Analógica 3 · Universidad Surcolombiana</p></footer>
     `;
 
     app.innerHTML = html;
@@ -255,7 +255,7 @@ function renderizarProyecto(id) {
             ${linkHTML ? `<div class="detail-links">${linkHTML}</div>` : ''}
         </article>
         ${renderizarOwner()}
-        <footer class="footer"><div class="header-line"></div><p>© 2025 · Electrónica Analógica 3</p></footer>
+        <footer class="footer"><div class="header-line"></div><p>© 2026 · Electrónica Analógica 3</p></footer>
     `;
 
     app.innerHTML = html;
